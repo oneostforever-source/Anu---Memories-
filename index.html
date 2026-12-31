@@ -1,141 +1,189 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Little Universe ❤️</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100b16;color:#fff;font-family:Georgia,serif}
-header{text-align:center;padding:65px 15px 45px;background:radial-gradient(ellipse at top,#713b5a,#170e20 75%)}
-.tag{font:11px Arial;letter-spacing:4px;color:#ffc5dc}
-h1{font-size:clamp(38px,10vw,55px);color:#ffd6e6;margin:22px 0}
-header p{line-height:1.8;color:#f3dce8}
-section{max-width:850px;margin:auto;padding:35px 18px}
-h2{text-align:center;color:#ffc1d8;font-size:27px}
-.sub{text-align:center;color:#c9aebd;line-height:1.7}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
-.photo{height:210px;border-radius:15px;overflow:hidden;background:#291b2b;border:1px solid #70465d;cursor:pointer}
-.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.photo img:active{transform:scale(1.04)}
-.letter{background:#251827;border:1px solid #68445a;border-radius:20px;padding:25px;line-height:1.9;color:#f5e3ed}
-.heart{text-align:center;font-size:30px;animation:beat 1.4s infinite}
-audio{width:100%;margin-top:20px}
-footer{text-align:center;padding:35px;color:#d8a9bd}
-#viewer{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:15px}
-#viewer img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
-#viewer span{position:absolute;top:20px;right:25px;font:30px Arial;cursor:pointer}
+body{
+ margin:0;
+ background:#100b16;
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:55px 20px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(ellipse at top,#713b5a,#100b16 75%);
+}
+.screen.active{display:flex}
+h1{font-size:clamp(36px,9vw,55px);color:#ffd6e6;text-shadow:0 0 15px #ff4d8d}
+h2{color:#ffc1d8}
+p{line-height:1.8;color:#f3dce8}
+button{
+ background:#e85d91;
+ color:white;
+ border:0;
+ padding:14px 25px;
+ border-radius:30px;
+ font-size:16px;
+ margin:12px;
+ cursor:pointer;
+}
+input{
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #ff9cbd;
+ background:#241827;
+ color:white;
+ text-align:center;
+ font-size:20px;
+ width:200px;
+}
+.card{
+ background:#251827;
+ border:1px solid #68445a;
+ padding:25px;
+ border-radius:20px;
+ width:min(100%,500px);
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ max-width:700px;
+ width:100%;
+}
+.gallery img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ border-radius:15px;
+ border:1px solid #70465d;
+}
+.heart{font-size:35px;animation:beat 1s infinite}
 @keyframes beat{50%{transform:scale(1.2)}}
-@media(max-width:420px){.photo{height:165px}}
-  /* Floating hearts animation */
-@keyframes floating {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 0.8; }
-  100% { transform: translateY(-100vh); opacity: 0; }
+@keyframes glow{
+ from{text-shadow:0 0 5px #ff8fab}
+ to{text-shadow:0 0 25px #ff4d8d}
 }
-
-body::after {
-  content: "❤️ 💕 💗 💖";
-  position: fixed;
-  bottom: -30px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 23px;
-  word-spacing: 25px;
-  pointer-events: none;
-  z-index: 10;
-  animation: floating 10s linear infinite;
-}
-
-/* Glowing headings */
-h1, h2 {
-  animation: glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 5px #ff8fab; }
-  to { text-shadow: 0 0 20px #ff4d8d; }
-}
-
-/* Smooth photo appearance */
-.photo {
-  animation: appear 1.2s ease both;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+h1{animation:glow 2s infinite alternate}
+.small{font-size:13px;color:#c9aebd}
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="tag">A LITTLE PLACE MADE FOR US</div>
+<section class="screen active" id="home">
 <div class="heart">❤️</div>
+<p> A LITTLE SOMETHING FOR YOU </p>
 <h1>Our Little Universe</h1>
-<p>Two hearts, countless memories.<br>
-And a story that is still being written.</p>
-<p>✨ Welcome, Anu ✨</p>
-</header>
+<p>Some stories are special...<br>And ours is my favourite.</p>
+<button onclick="show('lock')">Open My Heart ❤️</button>
+</section>
 
-<section>
-<h2>Our Beautiful Memories 📸</h2>
-<p class="sub">Every picture holds a little piece of our story.</p>
+<section class="screen" id="lock">
+<div class="heart">🔐</div>
+<h1>Secret Entry</h1>
+<p>Only one special person knows the password.</p>
+<div class="card">
+<input id="password" type="password" placeholder="Enter password">
+<br>
+<button onclick="checkPassword()">Unlock ❤️</button>
+<p id="error"></p>
+</div>
+</section>
 
+<section class="screen" id="quiz">
+<div class="heart">💕</div>
+<h1>A Little Quiz</h1>
+<p>Let's see how well you remember us!</p>
+<div class="card">
+<h2>What makes our story special?</h2>
+<button onclick="answer()">Our memories ❤️</button>
+<button onclick="answer()">Our silly moments 🥰</button>
+<button onclick="answer()">Everything about us 💗</button>
+<p id="quizMessage"></p>
+</div>
+<button onclick="show('memories')">Continue →</button>
+</section>
+
+<section class="screen" id="memories">
+<h1>Our Memories 📸</h1>
+<p>Every picture holds a little piece of us.</p>
 <div class="gallery">
-<div class="photo"><img src="IMG-20260909-WA0001.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20260910-WA0024.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261003-WA0017.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261004-WA0006.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261005-WA0021.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261011-WA0004.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261011-WA0005.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261109-WA0000.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261109-WA0004.jpg" onclick="show(this.src)"></div>
-<div class="photo"><img src="IMG-20261109-WA0008.jpg" onclick="show(this.src)"></div>
+<img src="IMG-20260909-WA0001.jpg">
+<img src="IMG-20260910-WA0024.jpg">
+<img src="IMG-20261003-WA0017.jpg">
+<img src="IMG-20261004-WA0006.jpg">
+<img src="IMG-20261005-WA0021.jpg">
+<img src="IMG-20261011-WA0004.jpg">
+<img src="IMG-20261011-WA0005.jpg">
+<img src="IMG-20261109-WA0000.jpg">
+<img src="IMG-20261109-WA0004.jpg">
+<img src="IMG-20261109-WA0008.jpg">
+<img src="Snapchat-1018668828.jpg">
 </div>
+<button onclick="show('letter')">One Last Thing ❤️</button>
 </section>
 
-<section>
-<h2>Our Special Song 🎵</h2>
-<p class="sub">A song that reminds me of you.</p>
-<audio controls style="width:100%;margin-top:20px">
-  <source src="our-song.mp3" type="audio/mpeg">
+<section class="screen" id="letter">
+<div class="heart">💗</div>
+<h1>For You, Anu</h1>
+<div class="card">
+<p>
+Tum meri life ka woh beautiful part ho
+jise main kabhi khona nahi chahta.
+</p>
+<p>
+Har chhoti si memory, har smile,
+har silly moment mere liye special hai.
+</p>
+<p>
+I don't need a perfect story.
+I just want our story, with you.
+</p>
+<h2>Always Us ❤️</h2>
+</div>
+<h2>Our Song 🎵</h2>
+<audio controls style="width:100%;max-width:350px">
+<source src="our-song.mp3" type="audio/mpeg">
 </audio>
-<p class="sub">Our song will play here ❤️</p>
+<p class="small">Made with love, just for you.</p>
+<button onclick="show('home')">Start Again ❤️</button>
 </section>
-
-<section>
-<h2>A Letter For You 💌</h2>
-<div class="letter">
-<p>Dear Anu, ❤️</p>
-<p>Another year, another chapter, and still my favourite person is you.</p>
-<p>Every photograph here holds a memory that I never want to forget. Some moments made us laugh, some taught us things, but every moment is a part of our story.</p>
-<p>I don't know what every tomorrow will bring, but I hope we keep making beautiful memories together.</p>
-<p>You are my favourite part of this journey.</p>
-<p style="text-align:right">Always yours,<br>Riyan ❤️</p>
-</div>
-</section>
-
-<footer>
-<div class="heart">❤️</div>
-Made with love, just for Anu.<br>
-Our story, our little universe.
-</footer>
-
-<div id="viewer" onclick="this.style.display='none'">
-<span>×</span><img id="large">
-</div>
 
 <script>
-function show(src){
-document.getElementById('large').src=src;
-document.getElementById('viewer').style.display='flex';
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function checkPassword(){
+ const p=document.getElementById('password').value;
+ if(p==="0305"){
+  show('quiz');
+ }else{
+  document.getElementById('error').innerText="Wrong password! Try again ❤️";
+ }
+}
+
+function answer(){
+ document.getElementById('quizMessage').innerText=
+ "Every answer is right when it's about us! ❤️";
 }
 </script>
+
 </body>
 </html>
