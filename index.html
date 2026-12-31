@@ -29,6 +29,46 @@ footer{text-align:center;padding:35px;color:#d8a9bd}
 #viewer span{position:absolute;top:20px;right:25px;font:30px Arial;cursor:pointer}
 @keyframes beat{50%{transform:scale(1.2)}}
 @media(max-width:420px){.photo{height:165px}}
+  /* Floating hearts animation */
+@keyframes floating {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+body::after {
+  content: "❤️ 💕 💗 💖";
+  position: fixed;
+  bottom: -30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 23px;
+  word-spacing: 25px;
+  pointer-events: none;
+  z-index: 10;
+  animation: floating 10s linear infinite;
+}
+
+/* Glowing headings */
+h1, h2 {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ff8fab; }
+  to { text-shadow: 0 0 20px #ff4d8d; }
+}
+
+/* Smooth photo appearance */
+.photo {
+  animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>
 </head>
 <body>
