@@ -18,14 +18,18 @@ body{
 .screen{
  display:none;
  min-height:100vh;
- padding:55px 20px;
+ padding:35px 18px;
  align-items:center;
  justify-content:center;
  flex-direction:column;
  background:radial-gradient(ellipse at top,#713b5a,#100b16 75%);
 }
 .screen.active{display:flex}
-h1{font-size:clamp(36px,9vw,55px);color:#ffd6e6;text-shadow:0 0 15px #ff4d8d}
+h1{
+ font-size:clamp(35px,9vw,52px);
+ color:#ffd6e6;
+ animation:glow 2s infinite alternate;
+}
 h2{color:#ffc1d8}
 p{line-height:1.8;color:#f3dce8}
 button{
@@ -36,7 +40,6 @@ button{
  border-radius:30px;
  font-size:16px;
  margin:12px;
- cursor:pointer;
 }
 input{
  padding:15px;
@@ -55,36 +58,49 @@ input{
  border-radius:20px;
  width:min(100%,500px);
 }
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- max-width:700px;
- width:100%;
-}
-.gallery img{
- width:100%;
- height:190px;
- object-fit:cover;
- border-radius:15px;
- border:1px solid #70465d;
-}
 .heart{font-size:35px;animation:beat 1s infinite}
 @keyframes beat{50%{transform:scale(1.2)}}
 @keyframes glow{
  from{text-shadow:0 0 5px #ff8fab}
  to{text-shadow:0 0 25px #ff4d8d}
 }
-h1{animation:glow 2s infinite alternate}
-.small{font-size:13px;color:#c9aebd}
+#slideshow{
+ width:100%;
+ max-width:430px;
+}
+#slideImage{
+ width:100%;
+ height: min(58vh,480px);
+ object-fit:contain;
+ border-radius:18px;
+ border:1px solid #a65b7c;
+ background:#1b101d;
+ transition:opacity .6s;
+}
+#slideLine{
+ min-height:65px;
+ font-size:19px;
+ color:#ffd6e6;
+ margin:18px 0;
+}
+.fade{animation:fade .8s}
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.small{font-size:12px;color:#c9aebd}
 </style>
 </head>
 
 <body>
 
+<audio id="song" loop>
+ <source src="our-song.mp3" type="audio/mpeg">
+</audio>
+
 <section class="screen active" id="home">
 <div class="heart">❤️</div>
-<p> A LITTLE SOMETHING FOR YOU </p>
+<p>A LITTLE SOMETHING FOR YOU</p>
 <h1>Our Little Universe</h1>
 <p>Some stories are special...<br>And ours is my favourite.</p>
 <button onclick="show('lock')">Open My Heart ❤️</button>
@@ -93,46 +109,27 @@ h1{animation:glow 2s infinite alternate}
 <section class="screen" id="lock">
 <div class="heart">🔐</div>
 <h1>Secret Entry</h1>
-<p>Only one special person knows the password.</p>
+<p>Enter our special date to unlock your surprise.</p>
 <div class="card">
-<input id="password" type="password" placeholder="Enter password">
+<input id="password" type="password" maxlength="4" placeholder="Password">
 <br>
 <button onclick="checkPassword()">Unlock ❤️</button>
 <p id="error"></p>
 </div>
 </section>
 
-<section class="screen" id="quiz">
-<div class="heart">💕</div>
-<h1>A Little Quiz</h1>
-<p>Let's see how well you remember us!</p>
-<div class="card">
-<h2>What makes our story special?</h2>
-<button onclick="answer()">Our memories ❤️</button>
-<button onclick="answer()">Our silly moments 🥰</button>
-<button onclick="answer()">Everything about us 💗</button>
-<p id="quizMessage"></p>
-</div>
-<button onclick="show('memories')">Continue →</button>
-</section>
-
 <section class="screen" id="memories">
-<h1>Our Memories 📸</h1>
-<p>Every picture holds a little piece of us.</p>
-<div class="gallery">
-<img src="IMG-20260909-WA0001.jpg">
-<img src="IMG-20260910-WA0024.jpg">
-<img src="IMG-20261003-WA0017.jpg">
-<img src="IMG-20261004-WA0006.jpg">
-<img src="IMG-20261005-WA0021.jpg">
-<img src="IMG-20261011-WA0004.jpg">
-<img src="IMG-20261011-WA0005.jpg">
-<img src="IMG-20261109-WA0000.jpg">
-<img src="IMG-20261109-WA0004.jpg">
-<img src="IMG-20261109-WA0008.jpg">
-<img src="Snapchat-1018668828.jpg">
+<p>EVERY PICTURE HAS A STORY</p>
+<h1>Our Memories ❤️</h1>
+
+<div id="slideshow">
+<img id="slideImage" src="IMG-20260909-WA0001.jpg">
+<p id="slideLine">Every moment with you becomes a beautiful memory. ❤️</p>
 </div>
-<button onclick="show('letter')">One Last Thing ❤️</button>
+
+<p class="small" id="counter">1 / 11</p>
+<button onclick="nextSlide()">Next Memory 💗</button>
+<button onclick="show('letter')">A Message For You ❤️</button>
 </section>
 
 <section class="screen" id="letter">
@@ -153,37 +150,82 @@ I just want our story, with you.
 </p>
 <h2>Always Us ❤️</h2>
 </div>
-<h2>Our Song 🎵</h2>
-<audio controls style="width:100%;max-width:350px">
-<source src="our-song.mp3" type="audio/mpeg">
-</audio>
-<p class="small">Made with love, just for you.</p>
-<button onclick="show('home')">Start Again ❤️</button>
+<p>Our song, our memories, our little universe.</p>
+<button onclick="show('memories')">Back to Memories</button>
 </section>
 
 <script>
+const photos=[
+"IMG-20260909-WA0001.jpg",
+"IMG-20260910-WA0024.jpg",
+"IMG-20261003-WA0017.jpg",
+"IMG-20261004-WA0006.jpg",
+"IMG-20261005-WA0021.jpg",
+"IMG-20261011-WA0004.jpg",
+"IMG-20261011-WA0005.jpg",
+"IMG-20261109-WA0000.jpg",
+"IMG-20261109-WA0004.jpg",
+"IMG-20261109-WA0008.jpg",
+"Snapchat-1018668828.jpg"
+];
+
+const lines=[
+"Every moment with you becomes a beautiful memory. ❤️",
+"Your smile is still my favourite view. 💗",
+"Some dates become memories we never forget. 🥰",
+"With you, even ordinary moments feel special.",
+"I found a little happiness in you. ❤️",
+"Some people make life more beautiful. You do.",
+"My favourite place is wherever you are. 💕",
+"Every picture tells a story of us.",
+"More memories, more smiles, more us.",
+"If I could choose again, I would still choose you.",
+"Here's to our little universe, always. ❤️"
+];
+
+let current=0;
+let slideTimer;
+
 function show(id){
  document.querySelectorAll('.screen').forEach(s=>{
   s.classList.remove('active');
  });
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
+ if(id==="memories") startSlideshow();
+ else clearInterval(slideTimer);
 }
 
 function checkPassword(){
- const p=document.getElementById('password').value;
- if(p==="0305"){
-  show('quiz');
+ if(document.getElementById('password').value==="0305"){
+  const song=document.getElementById('song');
+  song.play().catch(()=>{});
+  show('memories');
  }else{
   document.getElementById('error').innerText="Wrong password! Try again ❤️";
  }
 }
 
-function answer(){
- document.getElementById('quizMessage').innerText=
- "Every answer is right when it's about us! ❤️";
+function displaySlide(){
+ const img=document.getElementById('slideImage');
+ img.classList.remove('fade');
+ void img.offsetWidth;
+ img.src=photos[current];
+ img.classList.add('fade');
+ document.getElementById('slideLine').innerText=lines[current];
+ document.getElementById('counter').innerText=(current+1)+" / "+photos.length;
+}
+
+function nextSlide(){
+ current=(current+1)%photos.length;
+ displaySlide();
+}
+
+function startSlideshow(){
+ clearInterval(slideTimer);
+ displaySlide();
+ slideTimer=setInterval(nextSlide,5000);
 }
 </script>
-
 </body>
 </html>
