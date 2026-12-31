@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b18;color:#fff;
+ font-family:Georgia,serif;text-align:center;
+}
+header{padding:55px 18px 35px;
+ background:radial-gradient(ellipse at top,#63334f,#171021 75%)}
+.tag{letter-spacing:4px;font:11px Arial;color:#f4b9d0}
+h1{font-size:clamp(38px,10vw,55px);color:#ffd5e6;margin:22px 0 10px}
+p{line-height:1.7;color:#e8d9e2}
+section{padding:35px 18px;max-width:750px;margin:auto}
+h2{color:#ffc5db;font-size:27px}
+button,.upload{
+ display:inline-block;border:0;border-radius:30px;
+ padding:13px 20px;background:#e99abb;color:#281322;
+ font-weight:bold;cursor:pointer;margin:8px;
+}
+.upload input{display:none}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.photo{
+ height:190px;border:1px dashed #b87c9b;border-radius:15px;
+ background:#251829;overflow:hidden;display:grid;place-items:center;
+ color:#e7b7ce;font:14px Arial;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.letter{background:#251827;border:1px solid #68445a;border-radius:20px;padding:24px;text-align:left}
+input[type=file]{display:none}
+audio{width:100%;margin:15px 0}
+footer{padding:30px;color:#d9a9bf}
+.heart{font-size:34px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+@media(max-width:400px){.photo{height:145px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="tag">A LITTLE PLACE MADE FOR US</div>
+ <div class="heart">❤️</div>
+ <h1>Our Little Universe</h1>
+ <p>Every picture has a story.<br>Every moment has you.</p>
+ <p>✨ Welcome, Anu ✨</p>
+</header>
+
+<section>
+ <h2>Our Memories 📸</h2>
+ <p>A few moments, a thousand feelings.</p>
+ <label class="upload">＋ Add our photos
+  <input id="photos" type="file" accept="image/*" multiple>
+ </label>
+ <div class="gallery" id="gallery">
+  <div class="photo">Our first memory ❤️</div>
+  <div class="photo">A beautiful moment ✨</div>
+ </div>
+</section>
+
+<section>
+ <h2>Our Song 🎵</h2>
+ <p>Some songs just feel like us.</p>
+ <label class="upload">Choose our song
+  <input id="song" type="file" accept="audio/*">
+ </label>
+ <audio id="player" controls></audio>
+ <p id="songName">Waiting for our special song...</p>
+</section>
+
+<section>
+ <h2>A Little Letter 💌</h2>
+ <div class="letter">
+  <p>Dear Anu,</p>
+  <p>
+   Another year, another chapter, and still my favourite person is you.
+   I hope this year brings you endless smiles, beautiful surprises
+   and everything your heart wishes for.
+  </p>
+  <p>
+   Thank you for being a special part of my life.
+   I want to make many more memories with you.
+  </p>
+  <p>Here's to us and all the moments yet to come. ❤️</p>
+  <p style="text-align:right">Always yours,<br>Riyan ❤️</p>
+ </div>
+</section>
+
+<footer>
+ Made with love, just for you, Anu ❤️<br>
+ <small>Our story is my favourite story.</small>
+</footer>
+
+<script>
+const gallery=document.getElementById('gallery');
+document.getElementById('photos').addEventListener('change',e=>{
+ gallery.innerHTML='';
+ [...e.target.files].forEach(file=>{
+  if(!file.type.startsWith('image/'))return;
+  const box=document.createElement('div');
+  box.className='photo';
+  const img=document.createElement('img');
+  img.src=URL.createObjectURL(file);
+  box.appendChild(img);gallery.appendChild(box);
+ });
+});
+document.getElementById('song').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ document.getElementById('player').src=URL.createObjectURL(file);
+ document.getElementById('songName').textContent='♪ '+file.name;
+});
+</script>
+</body>
+</html>
