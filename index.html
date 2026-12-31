@@ -1,118 +1,101 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Little Universe ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#100b18;color:#fff;
- font-family:Georgia,serif;text-align:center;
-}
-header{padding:55px 18px 35px;
- background:radial-gradient(ellipse at top,#63334f,#171021 75%)}
-.tag{letter-spacing:4px;font:11px Arial;color:#f4b9d0}
-h1{font-size:clamp(38px,10vw,55px);color:#ffd5e6;margin:22px 0 10px}
-p{line-height:1.7;color:#e8d9e2}
-section{padding:35px 18px;max-width:750px;margin:auto}
-h2{color:#ffc5db;font-size:27px}
-button,.upload{
- display:inline-block;border:0;border-radius:30px;
- padding:13px 20px;background:#e99abb;color:#281322;
- font-weight:bold;cursor:pointer;margin:8px;
-}
-.upload input{display:none}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.photo{
- height:190px;border:1px dashed #b87c9b;border-radius:15px;
- background:#251829;overflow:hidden;display:grid;place-items:center;
- color:#e7b7ce;font:14px Arial;
-}
-.photo img{width:100%;height:100%;object-fit:cover}
-.letter{background:#251827;border:1px solid #68445a;border-radius:20px;padding:24px;text-align:left}
-input[type=file]{display:none}
-audio{width:100%;margin:15px 0}
-footer{padding:30px;color:#d9a9bf}
-.heart{font-size:34px;animation:beat 1.3s infinite}
+body{margin:0;background:#100b16;color:#fff;font-family:Georgia,serif}
+header{text-align:center;padding:65px 15px 45px;background:radial-gradient(ellipse at top,#713b5a,#170e20 75%)}
+.tag{font:11px Arial;letter-spacing:4px;color:#ffc5dc}
+h1{font-size:clamp(38px,10vw,55px);color:#ffd6e6;margin:22px 0}
+header p{line-height:1.8;color:#f3dce8}
+section{max-width:850px;margin:auto;padding:35px 18px}
+h2{text-align:center;color:#ffc1d8;font-size:27px}
+.sub{text-align:center;color:#c9aebd;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.photo{height:210px;border-radius:15px;overflow:hidden;background:#291b2b;border:1px solid #70465d;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.photo img:active{transform:scale(1.04)}
+.letter{background:#251827;border:1px solid #68445a;border-radius:20px;padding:25px;line-height:1.9;color:#f5e3ed}
+.heart{text-align:center;font-size:30px;animation:beat 1.4s infinite}
+audio{width:100%;margin-top:20px}
+footer{text-align:center;padding:35px;color:#d8a9bd}
+#viewer{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:15px}
+#viewer img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+#viewer span{position:absolute;top:20px;right:25px;font:30px Arial;cursor:pointer}
 @keyframes beat{50%{transform:scale(1.2)}}
-@media(max-width:400px){.photo{height:145px}}
+@media(max-width:420px){.photo{height:165px}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="tag">A LITTLE PLACE MADE FOR US</div>
- <div class="heart">❤️</div>
- <h1>Our Little Universe</h1>
- <p>Every picture has a story.<br>Every moment has you.</p>
- <p>✨ Welcome, Anu ✨</p>
+<div class="tag">A LITTLE PLACE MADE FOR US</div>
+<div class="heart">❤️</div>
+<h1>Our Little Universe</h1>
+<p>Two hearts, countless memories.<br>
+And a story that is still being written.</p>
+<p>✨ Welcome, Anu ✨</p>
 </header>
 
 <section>
- <h2>Our Memories 📸</h2>
- <p>A few moments, a thousand feelings.</p>
- <label class="upload">＋ Add our photos
-  <input id="photos" type="file" accept="image/*" multiple>
- </label>
- <div class="gallery" id="gallery">
-  <div class="photo">Our first memory ❤️</div>
-  <div class="photo">A beautiful moment ✨</div>
- </div>
+<h2>Our Beautiful Memories 📸</h2>
+<p class="sub">Every picture holds a little piece of our story.</p>
+
+<div class="gallery">
+<div class="photo"><img src="IMG-20260909-WA0001.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20260910-WA0024.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261003-WA0017.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261004-WA0006.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261005-WA0021.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261011-WA0004.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261011-WA0005.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261109-WA0000.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261109-WA0004.jpg" onclick="show(this.src)"></div>
+<div class="photo"><img src="IMG-20261109-WA0008.jpg" onclick="show(this.src)"></div>
+</div>
 </section>
 
 <section>
- <h2>Our Song 🎵</h2>
- <p>Some songs just feel like us.</p>
- <label class="upload">Choose our song
-  <input id="song" type="file" accept="audio/*">
- </label>
- <audio id="player" controls></audio>
- <p id="songName">Waiting for our special song...</p>
+<h2>Our Special Song 🎵</h2>
+<p class="sub">A song that reminds me of you.</p>
+<audio controls>
+Your browser does not support audio.
+</audio>
+<p class="sub">Our song will play here ❤️</p>
 </section>
 
 <section>
- <h2>A Little Letter 💌</h2>
- <div class="letter">
-  <p>Dear Anu,</p>
-  <p>
-   Another year, another chapter, and still my favourite person is you.
-   I hope this year brings you endless smiles, beautiful surprises
-   and everything your heart wishes for.
-  </p>
-  <p>
-   Thank you for being a special part of my life.
-   I want to make many more memories with you.
-  </p>
-  <p>Here's to us and all the moments yet to come. ❤️</p>
-  <p style="text-align:right">Always yours,<br>Riyan ❤️</p>
- </div>
+<h2>A Letter For You 💌</h2>
+<div class="letter">
+<p>Dear Anu, ❤️</p>
+<p>Another year, another chapter, and still my favourite person is you.</p>
+<p>Every photograph here holds a memory that I never want to forget. Some moments made us laugh, some taught us things, but every moment is a part of our story.</p>
+<p>I don't know what every tomorrow will bring, but I hope we keep making beautiful memories together.</p>
+<p>You are my favourite part of this journey.</p>
+<p style="text-align:right">Always yours,<br>Riyan ❤️</p>
+</div>
 </section>
 
 <footer>
- Made with love, just for you, Anu ❤️<br>
- <small>Our story is my favourite story.</small>
+<div class="heart">❤️</div>
+Made with love, just for Anu.<br>
+Our story, our little universe.
 </footer>
 
+<div id="viewer" onclick="this.style.display='none'">
+<span>×</span><img id="large">
+</div>
+
 <script>
-const gallery=document.getElementById('gallery');
-document.getElementById('photos').addEventListener('change',e=>{
- gallery.innerHTML='';
- [...e.target.files].forEach(file=>{
-  if(!file.type.startsWith('image/'))return;
-  const box=document.createElement('div');
-  box.className='photo';
-  const img=document.createElement('img');
-  img.src=URL.createObjectURL(file);
-  box.appendChild(img);gallery.appendChild(box);
- });
-});
-document.getElementById('song').addEventListener('change',e=>{
- const file=e.target.files[0];if(!file)return;
- document.getElementById('player').src=URL.createObjectURL(file);
- document.getElementById('songName').textContent='♪ '+file.name;
-});
+function show(src){
+document.getElementById('large').src=src;
+document.getElementById('viewer').style.display='flex';
+}
 </script>
 </body>
 </html>
