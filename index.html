@@ -226,6 +226,16 @@ function startSlideshow(){
  displaySlide();
  slideTimer=setInterval(nextSlide,5000);
 }
+function nextSlide(){
+  if(current === photos.length - 1){
+    clearInterval(slideTimer);
+    show('letter');
+    return;
+  }
+
+  current++;
+  displaySlide();
+}
 </script>
 </body>
 </html>
